@@ -1,0 +1,29 @@
+name: 3d-print-website
+services:
+  frontend:
+    build:
+      context: ./frontend-2
+    depends_on:
+      - backend
+    ports:
+      - 8000:5173
+    
+  backend:
+    build:
+      context: ./backend
+    depends_on:
+      - mongo
+    ports:
+      - 3000:3000
+    env_file:
+      - ./backend/.env
+    
+  mongo:
+    image: mongo:latest
+    ports:
+      - 27017:27017
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

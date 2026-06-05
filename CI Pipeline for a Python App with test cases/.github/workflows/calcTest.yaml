@@ -1,0 +1,24 @@
+name: CI
+
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: pip install pytest pylint
+
+      - name: Run test
+        run: pytest
+
+      - name: Run format Check
+        run: pylint *.py || true

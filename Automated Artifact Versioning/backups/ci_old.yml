@@ -1,0 +1,42 @@
+name: Docker CI Demo
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  docker-ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        run: |
+          docker build -t my-nginx-app:latest .
+
+      - name: List Docker Images
+        run: |
+          docker images
+
+      - name: Start Container
+        run: |
+          docker run -d \
+            --name my-nginx-container \
+            -p 8080:80 \
+            my-nginx-app:latest
+
+      - name: Verify Container is Running
+        run: |
+          docker ps
+
+      - name: Test Application
+        run: |
+          sleep 5
+          curl http://localhost:8080
+
+      - name: Show Container Logs
+        run: |
+          docker logs my-nginx-container
